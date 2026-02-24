@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday App 🎂</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+body {
+  font-family: Arial;
+  background: #f0f7ff;
+  text-align: center;
+  padding: 20px;
+}
+
+input, button {
+  padding: 10px;
+  margin: 8px;
+  font-size: 16px;
+}
+
+button {
+  background: #ff4081;
+  color: white;
+  border: none;
+  border-radius: 6px;
+}
+
+#notification {
+  display: none;
+  background: #4caf50;
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+#poster {
+  display: none;
+  background: linear-gradient(45deg, yellow, orange);
+  padding: 30px;
+  border-radius: 15px;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎂 Birthday App</h1>
+
+<input type="text" id="name" placeholder="Enter Name"><br>
+<input type="date" id="bdate"><br>
+
+<button onclick="checkBirthday()">Check Birthday</button>
+
+<div id="notification" onclick="showPoster()">
+🎉 Birthday Notification – Tap Me!
+</div>
+
+<div id="poster">
+<h1>🎉 HAPPY BIRTHDAY 🎉</h1>
+<h2 id="posterName"></h2>
+<p>🎂 Have a wonderful day 🎈</p>
+</div>
+
+<script>
+function checkBirthday() {
+  let name = document.getElementById("name").value;
+  let bdate = document.getElementById("bdate").value;
+
+  if(name=="" || bdate=="") {
+    alert("Fill all details");
+    return;
+  }
+
+  let today = new Date();
+  let birth = new Date(bdate);
+
+  if(today.getDate()==birth.getDate() &&
+     today.getMonth()==birth.getMonth()) {
+
+    document.getElementById("notification").style.display="block";
+    document.getElementById("posterName").innerText = name;
+  } else {
+    alert("Not birthday today");
+  }
+}
+
+function showPoster() {
+  document.getElementById("poster").style.display="block";
+}
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+
+</body>
+</html>
